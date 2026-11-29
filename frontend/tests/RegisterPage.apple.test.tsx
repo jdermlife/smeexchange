@@ -74,7 +74,7 @@ describe('RegisterPage Apple sign-up', () => {
   })
 
   beforeEach(() => {
-    vi.stubEnv('VITE_APPLE_CLIENT_ID', 'com.quantech.filscoresme SME.web')
+    vi.stubEnv('VITE_APPLE_CLIENT_ID', 'com.smeexchange.web')
     vi.stubEnv('VITE_TURNSTILE_SITE_KEY', 'turnstile-site-key')
     mockNavigate.mockReset()
     mockCreateFreeSubscription.mockReset()
@@ -309,8 +309,8 @@ describe('RegisterPage Apple sign-up', () => {
 
     await waitFor(() => {
       expect(mockRequestAppleSignInToken).toHaveBeenCalledWith({
-        clientId: 'com.quantech.filscoresme SME.web',
-        iosClientId: 'com.quantech.filscoresme SME',
+        clientId: 'com.smeexchange.web',
+        iosClientId: 'com.quantech.smeexchange',
         redirectURI: `${window.location.origin}/auth/apple/callback`,
       })
     })

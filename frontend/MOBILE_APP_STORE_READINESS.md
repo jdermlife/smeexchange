@@ -5,7 +5,7 @@ This checklist covers the remaining non-code submission steps after Capacitor mo
 
 ## 1. App Identity and Versioning
 - [ ] Set final Android application ID in frontend/android/app/build.gradle (default: com.fms.mobile)
-- [x] Set final iOS bundle ID in Xcode project settings (`com.quantech.filscoresme SME`)
+- [x] Set final iOS bundle ID in Xcode project settings (`com.quantech.smeexchange`)
 - [ ] Set release version and build number:
   - Android: versionName + versionCode in frontend/android/app/build.gradle
   - iOS: MARKETING_VERSION + CURRENT_PROJECT_VERSION in Xcode target Build Settings
@@ -74,7 +74,7 @@ This checklist covers the remaining non-code submission steps after Capacitor mo
 - [ ] Configure Google Play Real-time Developer Notifications to push to `/api/subscriptions/store-notifications/google` with OIDC authentication.
 - [ ] Configure `GOOGLE_PUBSUB_AUDIENCE` to the full notification endpoint URL and `GOOGLE_PUBSUB_SERVICE_ACCOUNT_EMAIL` to the push service account.
 - [ ] Provision Apple Root CA G3 as a backend secret file and configure `APPLE_ROOT_CA_PATH`.
-- [ ] Configure `APPLE_BUNDLE_ID=com.quantech.filscoresme SME` and `APPLE_STORE_ENVIRONMENT=Production`.
+- [ ] Configure `APPLE_BUNDLE_ID=com.quantech.smeexchange` and `APPLE_STORE_ENVIRONMENT=Production`.
 - [ ] Configure App Store Server Notifications V2 to `/api/subscriptions/store-notifications/apple`.
 - [ ] Run `migrate_store_billing.py`, then verify product titles and localized prices on physical test devices.
 

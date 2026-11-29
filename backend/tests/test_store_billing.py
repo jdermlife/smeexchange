@@ -48,7 +48,7 @@ def _signed_transaction(
     tmp_path,
     monkeypatch,
     *,
-    bundle_id: str = "com.quantech.filscoresme SME",
+    bundle_id: str = "com.quantech.smeexchange",
     product_id: str = "com.quantech.filscoresme SME.single.monthly",
     expires: bool = True,
 ) -> str:
@@ -72,7 +72,7 @@ def _signed_transaction(
     root_path = tmp_path / "apple-root.pem"
     root_path.write_bytes(root_certificate.public_bytes(serialization.Encoding.PEM))
     monkeypatch.setenv("APPLE_ROOT_CA_PATH", str(root_path))
-    monkeypatch.setenv("APPLE_BUNDLE_ID", "com.quantech.filscoresme SME")
+    monkeypatch.setenv("APPLE_BUNDLE_ID", "com.quantech.smeexchange")
     monkeypatch.setenv("APPLE_STORE_ENVIRONMENT", "Sandbox")
     now_millis = int(datetime.now(timezone.utc).timestamp() * 1000)
     payload = {

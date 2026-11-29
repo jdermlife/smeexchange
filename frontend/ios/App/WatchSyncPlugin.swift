@@ -16,7 +16,7 @@ public class WatchSyncPlugin: CAPPlugin, CAPBridgedPlugin {
     ]
 
     private let appGroup =
-        "group.com.quantech.filscoresme SME"
+        "group.com.quantech.smeexchange"
 
     private let snapshotKey =
         "watch.financialHealth.snapshot"

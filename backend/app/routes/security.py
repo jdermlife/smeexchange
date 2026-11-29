@@ -248,7 +248,7 @@ GOOGLE_OAUTH_CLIENT_ID = os.getenv("GOOGLE_OAUTH_CLIENT_ID", "").strip()
 GOOGLE_IOS_CLIENT_ID = os.getenv("GOOGLE_IOS_CLIENT_ID", "").strip()
 APPLE_OAUTH_CLIENT_ID = (
     os.getenv("APPLE_OAUTH_CLIENT_ID", "").strip()
-    or "com.quantech.smeexchange"
+    or "com.smeexchange.web"
 )
 APPLE_IOS_CLIENT_ID = os.getenv("APPLE_IOS_CLIENT_ID", "com.quantech.smeexchange").strip()
 APPLE_KEY_ID = os.getenv("APPLE_KEY_ID", "").strip()

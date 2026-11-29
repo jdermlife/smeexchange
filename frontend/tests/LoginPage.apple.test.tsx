@@ -82,7 +82,7 @@ describe('LoginPage Apple sign-in', () => {
 
   beforeEach(() => {
     vi.stubEnv('VITE_GOOGLE_CLIENT_ID', 'google-client-id')
-    vi.stubEnv('VITE_APPLE_CLIENT_ID', 'com.quantech.filscoresme SME.web')
+    vi.stubEnv('VITE_APPLE_CLIENT_ID', 'com.smeexchange.web')
     const storageMock = createStorageMock()
     Object.defineProperty(window, 'localStorage', {
       value: storageMock,
@@ -347,8 +347,8 @@ describe('LoginPage Apple sign-in', () => {
 
     await waitFor(() => {
       expect(mockRequestAppleSignInToken).toHaveBeenCalledWith({
-        clientId: 'com.quantech.filscoresme SME.web',
-        iosClientId: 'com.quantech.filscoresme SME',
+        clientId: 'com.smeexchange.web',
+        iosClientId: 'com.quantech.smeexchange',
         redirectURI: `${window.location.origin}/auth/apple/callback`,
       })
     })

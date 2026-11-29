@@ -133,7 +133,7 @@ def verify_apple_transaction(signed_transaction: str) -> VerifiedStorePurchase:
     payload = decode_apple_signed_payload(signed_transaction)
     now = datetime.now(timezone.utc)
 
-    expected_bundle_id = os.getenv("APPLE_BUNDLE_ID", "com.quantech.filscoresme SME").strip()
+    expected_bundle_id = os.getenv("APPLE_BUNDLE_ID", "com.quantech.smeexchange").strip()
     expected_environment = os.getenv("APPLE_STORE_ENVIRONMENT", "Production").strip().lower()
     if str(payload.get("bundleId") or "") != expected_bundle_id:
         raise StorePurchaseVerificationError("StoreKit transaction belongs to another application")

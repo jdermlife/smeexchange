@@ -25,13 +25,13 @@ describe('requestAppleSignInToken', () => {
     })
 
     const result = await requestAppleSignInToken({
-      clientId: 'com.quantech.filscoresme SME.web',
-      iosClientId: 'com.quantech.filscoresme SME',
+      clientId: 'com.smeexchange.web',
+      iosClientId: 'com.quantech.smeexchange',
       redirectURI: 'https://unused-in-native.example/auth/apple/callback',
     })
 
     expect(socialLoginMocks.initialize).toHaveBeenCalledWith({
-      apple: { clientId: 'com.quantech.filscoresme SME' },
+      apple: { clientId: 'com.quantech.smeexchange' },
     })
     expect(socialLoginMocks.login).toHaveBeenCalledWith({
       provider: 'apple',
@@ -63,12 +63,12 @@ describe('requestAppleSignInToken', () => {
     }
 
     const result = await requestAppleSignInToken({
-      clientId: 'com.quantech.filscoresme SME.web',
+      clientId: 'com.smeexchange.web',
       redirectURI: 'https://fleetmanagement-flame.vercel.app/backend/api/auth/apple/callback',
     })
 
     expect(init).toHaveBeenCalledWith({
-      clientId: 'com.quantech.filscoresme SME.web',
+      clientId: 'com.smeexchange.web',
       scope: 'name email',
       redirectURI: 'https://fleetmanagement-flame.vercel.app/backend/api/auth/apple/callback',
       state: expect.any(String),
@@ -82,7 +82,7 @@ describe('requestAppleSignInToken', () => {
     window.AppleID = undefined
 
     await expect(
-      requestAppleSignInToken({ clientId: 'com.quantech.filscoresme SME.web' })
+      requestAppleSignInToken({ clientId: 'com.smeexchange.web' })
     ).rejects.toThrow('Apple Sign-In is not available right now.')
   })
 
@@ -101,7 +101,7 @@ describe('requestAppleSignInToken', () => {
 
     await expect(
       requestAppleSignInToken({
-        clientId: 'com.quantech.filscoresme SME.web',
+        clientId: 'com.smeexchange.web',
         redirectURI: 'https://fleetmanagement-flame.vercel.app/backend/api/auth/apple/callback',
       })
     ).rejects.toThrow('invalid authorization state')

@@ -61,7 +61,7 @@ The backend runs on `http://localhost:5000`.
    VITE_PAYMENT_MAYA_NAME=Your Maya Name
    VITE_PAYMENT_SUPPORT_EMAIL=support@example.com
    VITE_GOOGLE_CLIENT_ID=your-google-oauth-web-client-id
-   VITE_APPLE_CLIENT_ID=your-apple-service-id
+   VITE_APPLE_CLIENT_ID=com.smeexchange.web
    ```
 4. Start the dev server: `npm run dev`
 
@@ -109,7 +109,7 @@ To enable Apple Sign-In in the web UI:
 2. Enable Sign in with Apple for the Service ID.
 3. Register every HTTPS frontend Return URL. Apple does not accept `localhost` or an IP address.
 4. Set frontend env values:
-   - `VITE_APPLE_CLIENT_ID=your-apple-service-id`
+   - `VITE_APPLE_CLIENT_ID=com.smeexchange.web`
 5. Ensure backend `APPLE_OAUTH_CLIENT_ID` matches `VITE_APPLE_CLIENT_ID`.
 6. Register `/auth/apple/callback` for each deployed frontend origin in Apple Developer Console.
 

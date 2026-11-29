@@ -12,7 +12,7 @@ let nativeInitializationRequest: Promise<void> | null = null
 // =====================================================
 
 const ANDROID_APPLE_CLIENT_ID =
-  'com.quantech.filscoresme SME.web'
+  'com.smeexchange.web'
 
 const ANDROID_APPLE_REDIRECT =
   'https://filscoresme SME-ai.quantech.international/api/auth/apple/callback'
@@ -209,7 +209,7 @@ export async function requestAppleSignInToken(
   // KEEP EXISTING iOS BEHAVIOR
   //
   // iOS uses:
-  // com.quantech.filscoresme SME
+  // com.quantech.smeexchange
   // ===================================================
 
   if (platform === 'ios') {
@@ -226,7 +226,7 @@ export async function requestAppleSignInToken(
   // Android
   //
   // Android uses:
-  // com.quantech.filscoresme SME.web
+  // com.smeexchange.web
   //
   // Apple → Render callback → Android deep link
   // ===================================================
