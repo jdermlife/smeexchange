@@ -84,7 +84,7 @@ export const APP_CONFIG = {
     return resolveApiFallbackBase(import.meta.env.VITE_API_FALLBACK_URL, import.meta.env.DEV)
   },
   get appleClientId() {
-    return import.meta.env.VITE_APPLE_CLIENT_ID?.trim() || 'com.quantech.smeexchange.web'
+    return import.meta.env.VITE_APPLE_CLIENT_ID?.trim() || 'com.quantech.smeexchange'
   },
   get appleIosClientId() {
     return import.meta.env.VITE_APPLE_IOS_CLIENT_ID?.trim() || 'com.quantech.smeexchange'

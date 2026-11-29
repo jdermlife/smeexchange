@@ -66,7 +66,7 @@ The Render deployment performs idempotent startup migrations for filscoresme SME
    ```
    VITE_API_URL=http://localhost:5000
    VITE_APPLE_CLIENT_ID=your-apple-service-id
-   VITE_APPLE_IOS_CLIENT_ID=com.quantech.filscoresme SME
+   VITE_APPLE_IOS_CLIENT_ID=com.quantech.smeexchange
    VITE_APPLE_REDIRECT_URI=https://fleetmanagement-flame.vercel.app/backend/api/auth/apple/callback
    ```
 4. Start the dev server: `npm run dev`
@@ -97,9 +97,9 @@ Configure Apple Sign-In in Apple Developer Console and mirror those values in ba
 3. Register `fleetmanagement-flame.vercel.app` as a web domain and add the exact HTTPS callback URL as a Return URL. Apple does not accept `localhost` or an IP address.
 4. Set matching environment variables:
    - Backend: `APPLE_OAUTH_CLIENT_ID=your-apple-service-id`
-   - Backend: `APPLE_IOS_CLIENT_ID=com.quantech.filscoresme SME`
+   - Backend: `APPLE_IOS_CLIENT_ID=com.quantech.smeexchange`
    - Frontend: `VITE_APPLE_CLIENT_ID=your-apple-service-id`
-   - Frontend: `VITE_APPLE_IOS_CLIENT_ID=com.quantech.filscoresme SME`
+   - Frontend: `VITE_APPLE_IOS_CLIENT_ID=com.quantech.smeexchange`
    - Frontend: `VITE_APPLE_REDIRECT_URI=https://fleetmanagement-flame.vercel.app/backend/api/auth/apple/callback`
 5. Keep each backend client ID aligned with its corresponding frontend web or iOS client ID.
 

@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.quantech.filscoresme SME',
+  appId: 'com.quantech.smeexchange',
   appName: 'SME Exchange FS',
   webDir: 'dist',
  
