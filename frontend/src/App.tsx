@@ -119,6 +119,7 @@ const BillingPage = lazyWithRetry(() => import('./pages/subscriptions/BillingPag
 const RiskManagementPage = lazy(() => import('./pages/governance/RiskManagementPage'))
 const CompliancePage = lazy(() => import('./pages/governance/CompliancePage'))
 const CampaignBuilderPage = lazy(() => import('./pages/campaigns/CampaignBuilderPage'))
+const SmeProfilePage = lazy(() => import('./pages/campaigns/SmeProfilePage'))
 
 const AIDashboard = lazy(() => import('./pages/ai/AIDashboard'))
 const ChatAssistant = lazy(() => import('./pages/ai/ChatAssistant'))
@@ -137,6 +138,7 @@ const MeetingDetails = lazy(() => import('./pages/ai/MeetingDetails'))
 
 const menuLinks: MenuLink[] = [
   { id: 'campaign-builder', label: 'Campaign Builder' },
+  { id: 'sme-profile', label: 'SME Profile' },
   { id: 'build-profile', label: 'Profile' },
   { id: 'financial-health-summary', label: 'SME Exchange' },
   { id: 'lending-scorecard', label: 'Credit Health Score' },
@@ -623,6 +625,7 @@ const subscriberAlwaysVisibleMenus = [
   'collateral-monitoring',
   'net-worth-positioning',
   'campaign-builder',
+  'sme-profile',
 ]
 
 const borrowerVisibleMenus = [
@@ -638,6 +641,7 @@ const borrowerVisibleMenus = [
   'collateral-monitoring',
   'net-worth-positioning',
   'campaign-builder',
+  'sme-profile',
 ]
 
 const isBorrowerSubscriber = isBorrowerSubscriberRole(currentUser?.role)
@@ -1863,6 +1867,15 @@ const shouldMuteGracePeriodPage = isGracePeriod && !isGracePeriodClearPath(locat
               element={
                 <ProtectedRoute roles={['admin', SUBSCRIBER_ROLE, SUBSCRIBER_LENDER_ROLE, SUBSCRIBER_BORROWER_ROLE]}>
                   <CampaignBuilderPage />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/sme-profile"
+              element={
+                <ProtectedRoute roles={['admin', SUBSCRIBER_ROLE, SUBSCRIBER_LENDER_ROLE, SUBSCRIBER_BORROWER_ROLE]}>
+                  <SmeProfilePage />
                 </ProtectedRoute>
               }
             />
