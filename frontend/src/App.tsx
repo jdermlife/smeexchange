@@ -118,6 +118,7 @@ const TrialExpiredReminderPage = lazy(() => import('./pages/subscriptions/TrialE
 const BillingPage = lazyWithRetry(() => import('./pages/subscriptions/BillingPage'))
 const RiskManagementPage = lazy(() => import('./pages/governance/RiskManagementPage'))
 const CompliancePage = lazy(() => import('./pages/governance/CompliancePage'))
+const CampaignBuilderPage = lazy(() => import('./pages/campaigns/CampaignBuilderPage'))
 
 const AIDashboard = lazy(() => import('./pages/ai/AIDashboard'))
 const ChatAssistant = lazy(() => import('./pages/ai/ChatAssistant'))
@@ -135,6 +136,7 @@ const MeetingDetails = lazy(() => import('./pages/ai/MeetingDetails'))
 
 
 const menuLinks: MenuLink[] = [
+  { id: 'campaign-builder', label: 'Campaign Builder' },
   { id: 'build-profile', label: 'Profile' },
   { id: 'financial-health-summary', label: 'SME Exchange' },
   { id: 'lending-scorecard', label: 'Credit Health Score' },
@@ -620,6 +622,7 @@ const subscriberAlwaysVisibleMenus = [
   'life-protect',
   'collateral-monitoring',
   'net-worth-positioning',
+  'campaign-builder',
 ]
 
 const borrowerVisibleMenus = [
@@ -634,6 +637,7 @@ const borrowerVisibleMenus = [
   'life-protect',
   'collateral-monitoring',
   'net-worth-positioning',
+  'campaign-builder',
 ]
 
 const isBorrowerSubscriber = isBorrowerSubscriberRole(currentUser?.role)
@@ -1850,6 +1854,15 @@ const shouldMuteGracePeriodPage = isGracePeriod && !isGracePeriodClearPath(locat
               element={
                 <ProtectedRoute roles={['admin', SUBSCRIBER_ROLE, SUBSCRIBER_LENDER_ROLE, SUBSCRIBER_BORROWER_ROLE]}>
                   <FinancialDecisions />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/campaign-builder"
+              element={
+                <ProtectedRoute roles={['admin', SUBSCRIBER_ROLE, SUBSCRIBER_LENDER_ROLE, SUBSCRIBER_BORROWER_ROLE]}>
+                  <CampaignBuilderPage />
                 </ProtectedRoute>
               }
             />
