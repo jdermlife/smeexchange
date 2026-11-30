@@ -139,8 +139,8 @@ const MeetingDetails = lazy(() => import('./pages/ai/MeetingDetails'))
 const menuLinks: MenuLink[] = [
   { id: 'campaign-builder', label: 'Campaign Builder' },
   { id: 'sme-profile', label: 'SME Profile' },
-  { id: 'build-profile', label: 'Profile' },
-  { id: 'financial-health-summary', label: 'SME Exchange' },
+  { id: 'build-profile', label: 'Owner Profile' },
+  { id: 'financial-health-summary', label: 'Financial Health' },
   { id: 'lending-scorecard', label: 'Credit Health Score' },
   { id: 'net-worth-positioning', label: 'Wealth Building Score' },
   { id: 'budget-expense-tracker', label: 'Budget Tracker' },
