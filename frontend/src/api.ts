@@ -509,6 +509,28 @@ export function getErrorMessage(error: unknown, fallback: string): string {
       return responseData.detail
     }
 
+    if (
+      responseData &&
+      typeof responseData === 'object' &&
+      'detail' in responseData &&
+      Array.isArray(responseData.detail)
+    ) {
+      const validationMessages = responseData.detail.flatMap((issue) => {
+        if (!issue || typeof issue !== 'object' || !('msg' in issue) || typeof issue.msg !== 'string') {
+          return []
+        }
+
+        const location = 'loc' in issue && Array.isArray(issue.loc)
+          ? issue.loc.filter((part) => part !== 'body').join('.')
+          : ''
+        return [location ? `${location}: ${issue.msg}` : issue.msg]
+      })
+
+      if (validationMessages.length > 0) {
+        return validationMessages.join(' ')
+      }
+    }
+
     // Handle network errors
     if (!error.response) {
       if (error.code === 'ECONNABORTED') {
@@ -2001,4 +2023,3 @@ export async function assignPlanFeatures(planId: number, feature_ids: number[]):
   })
   return response.data
 }
-

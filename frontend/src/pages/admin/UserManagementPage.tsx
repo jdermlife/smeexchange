@@ -230,10 +230,26 @@ export default function UserManagementPage() {
 
   const handleCreateUser = async () => {
     setMessage('')
+    const normalizedUsername = username.trim()
+    const normalizedEmail = email.trim()
+
+    if (normalizedUsername.length < 3) {
+      setMessage('Username must contain at least 3 characters.')
+      return
+    }
+    if (!normalizedEmail) {
+      setMessage('Email is required.')
+      return
+    }
+    if (password.length < 8) {
+      setMessage('Password must contain at least 8 characters.')
+      return
+    }
+
     try {
       await createAdminUser({
-        username,
-        email,
+        username: normalizedUsername,
+        email: normalizedEmail,
         password,
         first_name: firstName,
         middle_name: middleName,
@@ -310,15 +326,15 @@ export default function UserManagementPage() {
         <div className="auth-profile-grid">
           <label>
             Username
-            <input value={username} onChange={(event) => setUsername(event.target.value)} />
+            <input required minLength={3} value={username} onChange={(event) => setUsername(event.target.value)} />
           </label>
           <label>
             Email
-            <input value={email} onChange={(event) => setEmail(event.target.value)} />
+            <input required type="email" value={email} onChange={(event) => setEmail(event.target.value)} />
           </label>
           <label>
             Password
-            <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} />
+            <input required minLength={8} type="password" value={password} onChange={(event) => setPassword(event.target.value)} />
           </label>
           <label>
             First Name
