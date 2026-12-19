@@ -38,7 +38,7 @@ const JOURNEY_PREFERENCE_STORAGE_KEYS = [
 const themeOptions: Array<{ id: ThemeId; label: string; description: string }> = [
   { id: 'classic', label: 'Classic', description: 'Current gold-based filscoresme SME look.' },
   { id: 'civic', label: 'Blue/Red/Yellow/White', description: 'Brighter blue, red, yellow, and white palette.' },
-  { id: 'philippine-flag', label: 'Philippine Flag', description: 'Predominantly royal blue and green with yellow highlights and white support tones.' },
+  { id: 'philippine-flag', label: 'Bluer', description: 'Dark blue accents, white backgrounds, and black lettering.' },
 ]
 
 const isThemeId = (value: string | null): value is ThemeId =>

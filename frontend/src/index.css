@@ -196,60 +196,51 @@
 
 /* =========================================================
    PHILIPPINE-FLAG THEME NAME RETAINED FOR COMPATIBILITY
-   VISUAL IDENTITY: BLUE, WHITE AND GREEN
+   BLUER VISUAL IDENTITY: DARK BLUE, WHITE AND BLACK
    ========================================================= */
 
 :root[data-theme='philippine-flag'] {
-  --primary-gold: #2563eb;
-  --secondary-gold: #10b981;
-  --dark-gold: #1e40af;
-  --light-gold: #ecfdf5;
+  --primary-gold: #123a72;
+  --secondary-gold: #245a9c;
+  --dark-gold: #082b59;
+  --light-gold: #eef5ff;
 
   --background: #ffffff;
-  --panel: #f7fbff;
-  --text: #0f2547;
+  --panel: #f5f8fc;
+  --text: #000000;
   --danger: #dc2626;
-  --success: #047857;
+  --success: #123a72;
 
-  --app-menu-panel-bg:
-    linear-gradient(180deg, #12315b 0%, #1d4ed8 60%, #065f46 100%);
-  --app-auth-dropdown-bg:
-    linear-gradient(180deg, #065f46 0%, #047857 100%);
+  --app-menu-panel-bg: #082b59;
+  --app-auth-dropdown-bg: #123a72;
 
-  --app-menu-group-fleet-bg:
-    linear-gradient(135deg, #1e40af, #2563eb);
+  --app-menu-group-fleet-bg: #123a72;
   --app-menu-group-fleet-text: #ffffff;
 
-  --app-menu-group-ai-bg:
-    linear-gradient(135deg, #047857, #0d9488);
-  --app-menu-group-ai-text: #ecfdf5;
+  --app-menu-group-ai-bg: #164783;
+  --app-menu-group-ai-text: #ffffff;
 
-  --app-menu-group-admin-bg:
-    linear-gradient(135deg, #1e3a8a, #1d4ed8);
-  --app-menu-group-admin-text: #eff6ff;
+  --app-menu-group-admin-bg: #0d3568;
+  --app-menu-group-admin-text: #ffffff;
 
-  --app-menu-group-governance-bg:
-    linear-gradient(135deg, #dcfce7, #bbf7d0);
-  --app-menu-group-governance-text: #14532d;
+  --app-menu-group-governance-bg: #ffffff;
+  --app-menu-group-governance-text: #000000;
 
   --app-menu-group-account-bg: #ffffff;
-  --app-menu-group-account-text: #0f2547;
-  --app-menu-group-account-bg-strong:
-    linear-gradient(135deg, #eff6ff, #ecfdf5);
-  --app-menu-group-account-text-strong: #0f2547;
+  --app-menu-group-account-text: #000000;
+  --app-menu-group-account-bg-strong: #eef5ff;
+  --app-menu-group-account-text-strong: #000000;
 
   --app-menu-link-bg: rgba(255, 255, 255, 0.14);
   --app-menu-link-text: #ffffff;
 
-  --app-menu-link-account-bg: rgba(239, 246, 255, 0.96);
-  --app-menu-link-account-text: #0f2547;
-  --app-menu-link-account-hover-bg: #dcfce7;
+  --app-menu-link-account-bg: #ffffff;
+  --app-menu-link-account-text: #000000;
+  --app-menu-link-account-hover-bg: #dbeafe;
 
-  --app-menu-link-ai-bg:
-    linear-gradient(135deg, #047857, #0d9488);
+  --app-menu-link-ai-bg: #164783;
   --app-menu-link-admin-bg: rgba(219, 234, 254, 0.16);
-  --app-menu-link-governance-bg:
-    linear-gradient(135deg, #dcfce7, #bbf7d0);
+  --app-menu-link-governance-bg: #ffffff;
 
   --app-theme-panel-bg: rgba(255, 255, 255, 0.12);
   --app-theme-panel-border: rgba(255, 255, 255, 0.20);
@@ -260,53 +251,50 @@
   --app-theme-button-text: #ffffff;
   --app-theme-button-border: rgba(255, 255, 255, 0.20);
   --app-theme-button-active-bg: #ffffff;
-  --app-theme-button-active-text: #1e40af;
+  --app-theme-button-active-text: #000000;
 
   --loan-step8-shell-bg: #ffffff;
   --loan-step8-shell-border: rgba(37, 99, 235, 0.18);
 
-  --loan-step8-header-bg:
-    linear-gradient(135deg, #12315b 0%, #2563eb 55%, #059669 100%);
+  --loan-step8-header-bg: #082b59;
   --loan-step8-header-text: #ffffff;
-  --loan-step8-header-kicker: #bbf7d0;
+  --loan-step8-header-kicker: #ffffff;
   --loan-step8-header-copy: rgba(255, 255, 255, 0.88);
 
-  --loan-step8-section-bg: #f8fafc;
-  --loan-step8-section-border: rgba(5, 150, 105, 0.18);
+  --loan-step8-section-bg: #f5f8fc;
+  --loan-step8-section-border: rgba(18, 58, 114, 0.20);
   --loan-step8-panel-bg: #ffffff;
   --loan-step8-panel-border: #dbeafe;
-  --loan-step8-panel-soft-bg: #f0fdf4;
+  --loan-step8-panel-soft-bg: #eef5ff;
 
-  --loan-step8-title: #0f2547;
-  --loan-step8-muted: #546275;
+  --loan-step8-title: #000000;
+  --loan-step8-muted: #333333;
 
-  --loan-step8-status-bg: #dcfce7;
-  --loan-step8-status-text: #166534;
+  --loan-step8-status-bg: #eef5ff;
+  --loan-step8-status-text: #000000;
 
-  --loan-step8-warning-bg: #fffbeb;
-  --loan-step8-warning-border: #fcd34d;
-  --loan-step8-warning-text: #92400e;
+  --loan-step8-warning-bg: #ffffff;
+  --loan-step8-warning-border: #123a72;
+  --loan-step8-warning-text: #000000;
 
-  --loan-step8-summary-bg:
-    linear-gradient(135deg, #eff6ff 0%, #ffffff 44%, #dcfce7 100%);
+  --loan-step8-summary-bg: #ffffff;
   --loan-step8-summary-border: rgba(37, 99, 235, 0.25);
 
-  --loan-step8-probability-bg:
-    linear-gradient(135deg, #12315b 0%, #2563eb 55%, #059669 100%);
-  --loan-step8-probability-border: #1d4ed8;
+  --loan-step8-probability-bg: #123a72;
+  --loan-step8-probability-border: #082b59;
   --loan-step8-probability-text: #ffffff;
-  --loan-step8-probability-muted: #dcfce7;
+  --loan-step8-probability-muted: #ffffff;
   --loan-step8-probability-soft: rgba(255, 255, 255, 0.14);
 
   --loan-step8-pill-bg: #eff6ff;
-  --loan-step8-pill-text: #1e40af;
+  --loan-step8-pill-text: #000000;
 
-  --loan-step8-note-pill-bg: #dcfce7;
-  --loan-step8-note-pill-border: #bbf7d0;
-  --loan-step8-note-pill-text: #166534;
+  --loan-step8-note-pill-bg: #ffffff;
+  --loan-step8-note-pill-border: #bfdbfe;
+  --loan-step8-note-pill-text: #000000;
 
-  --loan-step8-ring-positive: #10b981;
-  --loan-step8-ring-warning: #f59e0b;
+  --loan-step8-ring-positive: #245a9c;
+  --loan-step8-ring-warning: #123a72;
   --loan-step8-ring-negative: #dc2626;
 }
 
