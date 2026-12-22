@@ -106,15 +106,6 @@ function resolveSocialAuthErrorMessage(error: unknown, fallback: string): string
   return getErrorMessage(error, fallback)
 }
 
-function isTrialExpiredMessage(message: string | null | undefined): boolean {
-  const normalized = (message || '').trim().toLowerCase()
-  if (!normalized) {
-    return false
-  }
-
-  return normalized.includes('expired due to non-payment')
-}
-
 export default function RegisterPage() {
   const navigate = useNavigate()
   const location = useLocation()
@@ -240,12 +231,6 @@ export default function RegisterPage() {
       })
       await continueAfterRegistration(loginResponse.user.id)
     } catch (error) {
-      const backendMessage = extractBackendErrorMessage(error)
-      if (isTrialExpiredMessage(backendMessage)) {
-        navigate('/trial-expired?source=register-google')
-        return
-      }
-
       setMessage(resolveSocialAuthErrorMessage(error, 'Unable to continue with Google right now.'))
     } finally {
       setIsSaving(false)
@@ -300,12 +285,6 @@ export default function RegisterPage() {
       })
       await continueAfterRegistration(loginResponse.user.id)
     } catch (error) {
-      const backendMessage = extractBackendErrorMessage(error)
-      if (isTrialExpiredMessage(backendMessage)) {
-        navigate('/trial-expired?source=register-apple')
-        return
-      }
-
       setAppleMessage(resolveSocialAuthErrorMessage(error, 'Unable to continue with Apple right now.'))
     } finally {
       setIsSaving(false)

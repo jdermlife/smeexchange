@@ -27,7 +27,7 @@ function getPageTitle(pathname: string): string {
   if (/^\/(?:lending-scorecard(?:\/filscoresme SME)?|credit-scoring|calculation|aml-kyc-scoring|credit-health-multi-product)$/.test(pathname)) return 'Assessment results'
   if (/^\/loan-/.test(pathname) || pathname === '/approval-queue' || pathname === '/credit-review-workbench') return 'Loan workflow'
   if (/^\/(?:vehicle|driver|live-gps|maintenance|insurance|fuel)/.test(pathname)) return 'Fleet management'
-  if (/^\/(?:subscriptions|subscription|billing|invoices|payment-history|trial-expired)/.test(pathname)) return 'Subscription and billing'
+  if (/^\/(?:subscriptions|subscription|billing|invoices|payment-history)/.test(pathname)) return 'Subscription and billing'
   if (pathname.startsWith('/ai') || pathname === '/chat-assistant') return 'AI tools'
   return authenticatedPageTitle(pathname)
 }

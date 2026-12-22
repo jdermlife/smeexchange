@@ -357,13 +357,12 @@ def test_free_plan_activates_two_day_internal_trial_once(
     assert trial["subscription_type"] == "FREE"
     assert date.fromisoformat(trial["trial_end"]) - date.fromisoformat(trial["trial_start"]) == timedelta(days=2)
     assert account.subscription_id == trial["id"]
-    first_expiry = account.account_access_expires_at
 
     second_response = client.post("/api/subscriptions/create-free", headers=subscriber_headers, json={})
 
     assert second_response.status_code == 200
     assert second_response.json()["id"] == trial["id"]
-    assert account.account_access_expires_at == first_expiry
+    assert not hasattr(account, "account_access_expires_at")
 
 
 def test_subscriber_cannot_list_all_subscriptions_smoke(

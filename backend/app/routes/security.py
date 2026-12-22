@@ -32,11 +32,6 @@ from app.models.loan_application import LoanApplication
 from app.models.notification import Notification, NotificationPreference
 from app.models.profile_history import ProfileHistory
 from app.models.users import AuthSession, MfaBackupCode, User
-from app.services.account_access_service import (
-    configure_new_account_access,
-    deactivate_if_access_expired,
-    get_account_access_state,
-)
 from app.services.mfa_service import (
     build_otpauth_uri,
     generate_backup_codes,
@@ -392,8 +387,6 @@ def _serialize_user(
 ) -> dict[str, object]:
     role_names = _resolved_role_names(user)
 
-    access_state = get_account_access_state(user)
-
     return {
         "id": user.id,
         "username": user.username,
@@ -412,8 +405,6 @@ def _serialize_user(
         "has_apple_sign_in": bool(user.apple_subject),
         "has_google_sign_in": auth_provider == "google",
         "admin_user_notification_sent_at": user.admin_user_notification_sent_at,
-        "account_access_expires_at": user.account_access_expires_at,
-        **access_state,
         "lender_data_sharing_consent": user.lender_data_sharing_consent,
         "lender_data_sharing_consent_recorded_at": user.lender_data_sharing_consent_recorded_at,
         "last_login_ip": user.last_login_ip,
@@ -513,18 +504,7 @@ def _ensure_default_role(user: User, db: Session, role_name: str) -> None:
 
 
 def _enforce_login_access_policy(user: User, db: Session) -> None:
-    if deactivate_if_access_expired(user):
-        db.commit()
-        db.refresh(user)
-
     if not user.is_active:
-        if (
-            user.account_status
-            and user.account_status.upper() == "SUSPENDED"
-            and user.account_access_expires_at is not None
-            and user.account_access_expires_at <= datetime.now(timezone.utc)
-        ):
-            return
         raise HTTPException(status_code=403, detail="Account is disabled")
 
     if user.is_deleted:
@@ -729,7 +709,6 @@ def register(payload: RegisterRequest, request: Request, db: Session = Depends(g
         email_verified=False,
     )
     _record_lender_data_sharing_choice(user, payload.lender_data_sharing_consent)
-    configure_new_account_access(user)
     db.add(user)
     db.flush()
 
@@ -883,7 +862,6 @@ def login_with_google_token(
             email_verified_at=datetime.now(timezone.utc),
         )
         _record_lender_data_sharing_choice(user, payload.lender_data_sharing_consent)
-        configure_new_account_access(user)
         db.add(user)
         db.flush()
         _ensure_default_role(user, db, role_name)
@@ -972,7 +950,6 @@ def _login_with_apple_claims(
             email_verified_at=datetime.now(timezone.utc),
         )
         _record_lender_data_sharing_choice(user, payload.lender_data_sharing_consent)
-        configure_new_account_access(user)
         db.add(user)
         db.flush()
         _ensure_default_role(user, db, role_name)

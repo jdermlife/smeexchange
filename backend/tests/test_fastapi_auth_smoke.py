@@ -48,7 +48,6 @@ class FastAPIAuthSmokeTests(unittest.TestCase):
         cls.active_user = SimpleNamespace(
             is_active=True,
             is_deleted=False,
-            account_access_expires_at=None,
         )
         cls.db = MagicMock()
         cls.db.query.return_value.filter.return_value.first.return_value = cls.active_user

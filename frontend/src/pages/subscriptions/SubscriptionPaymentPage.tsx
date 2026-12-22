@@ -973,7 +973,7 @@ export default function SubscriptionPaymentPage() {
           <h1 id="payment-cancelled-title">Payment Cancelled</h1>
           <p className="status-message">{paymentMessage || 'No charge was completed and your access was not changed.'}</p>
           <div className="form-actions">
-            <Link className="auth-link-button" to="/trial-expired">Choose a Payment Option</Link>
+            <Link className="auth-link-button" to="/subscription-payment">Choose a Payment Option</Link>
             <Link className="auth-link-button" to="/account">View Account</Link>
           </div>
         </section>
@@ -1058,7 +1058,7 @@ export default function SubscriptionPaymentPage() {
           <button
             type="button"
             className="auth-link-button"
-            onClick={() => navigate('/trial-expired')}
+            onClick={() => navigate('/subscription-payment')}
           >
             Choose Another Plan
           </button>

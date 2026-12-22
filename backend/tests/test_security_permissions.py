@@ -28,7 +28,6 @@ class SecurityPermissionTests(unittest.TestCase):
                 return SimpleNamespace(
                     is_active=True,
                     is_deleted=False,
-                    account_access_expires_at=None,
                 )
 
             def order_by(self, *_args):

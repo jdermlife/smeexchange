@@ -114,7 +114,6 @@ const SubscriptionManagementPage = lazyWithRetry(() => import('./pages/subscript
 const SubscriptionPaymentPage = lazyWithRetry(() => import('./pages/subscriptions/SubscriptionPaymentPage'))
 const PaymentSuccessPage = lazyWithRetry(() => import('./pages/subscriptions/PaymentSuccessPage'))
 const PaymentCancelPage = lazyWithRetry(() => import('./pages/payment/cancel'))
-const TrialExpiredReminderPage = lazy(() => import('./pages/subscriptions/TrialExpiredReminderPage'))
 const BillingPage = lazyWithRetry(() => import('./pages/subscriptions/BillingPage'))
 const RiskManagementPage = lazy(() => import('./pages/governance/RiskManagementPage'))
 const CompliancePage = lazy(() => import('./pages/governance/CompliancePage'))
@@ -181,27 +180,9 @@ const menuLinks: MenuLink[] = [
   { id: 'sme', label: 'SME' },
   { id: 'about-filscoresme SME-mobile', label: 'About filscoresme SME for Apps' },
   { id: 'subscription-payment', label: 'Subscription Payment' },
-  { id: 'trial-expired', label: 'Trial Expired Reminder' },
 ]
 
 const AUTH_PATH_PREFIXES = ['/login', '/register', '/forgot-password', '/reset-password']
-const GRACE_PERIOD_CLEAR_PATH_PREFIXES = [
-  '/trial-expired',
-  '/subscription-payment',
-  '/subscription/payment',
-  '/payment-success',
-  '/payment/success',
-  '/payment/cancel',
-  '/fees',
-  '/about-filscoresme SME',
-  '/support',
-  '/privacy',
-  '/terms',
-  '/return-refund-policy',
-  '/customer-service',
-  '/dispute-resolution',
-  '/financial-health-journey',
-]
 const LAST_ROUTE_STORAGE_KEY = 'fms:last-route'
 const THEME_STORAGE_KEY = 'fms:theme'
 const LEGACY_UNSCOPED_DRAFT_KEYS = [
@@ -212,12 +193,6 @@ const VALID_THEME_IDS = new Set(['classic', 'civic', 'philippine-flag'])
 
 function isAuthPath(pathname: string) {
   return AUTH_PATH_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}?`))
-}
-
-function isGracePeriodClearPath(pathname: string) {
-  return pathname === '/'
-    || isAuthPath(pathname)
-    || GRACE_PERIOD_CLEAR_PATH_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))
 }
 
 function authenticatedPage(
@@ -589,7 +564,6 @@ const adminMenus = [
   'sme',
   'about-filscoresme SME-mobile',
   'subscription-payment',
-  'trial-expired',
 ]
 
 const subscriberHiddenMenus = [
@@ -609,7 +583,6 @@ const subscriberHiddenMenus = [
   'admin-roles',
   'admin-permissions',
   'about-filscoresme SME-mobile',
-  'trial-expired',
 ]
 
 const subscriberAlwaysVisibleMenus = [
@@ -686,24 +659,6 @@ const isLandingRoute = location.pathname === '/'
 const isPaymentSuccessRoute = ['/payment-success', '/payment/success', '/payment/cancel'].includes(location.pathname)
 const shouldShowBackButton = !['/', '/dashboard', '/lending-scorecard', '/login'].includes(location.pathname)
 const isSignedIn = authReady && Boolean(currentUser)
-const [accessClock, setAccessClock] = useState(() => Date.now())
-const trialExpiresAt = currentUser?.trialExpiresAt ? Date.parse(currentUser.trialExpiresAt) : Number.NaN
-const graceExpiresAt = currentUser?.graceExpiresAt ? Date.parse(currentUser.graceExpiresAt) : Number.NaN
-const isGracePeriod = currentUser?.accessState === 'GRACE'
-  || (
-    ['TRIAL', 'TRIAL_REMINDER'].includes(currentUser?.accessState ?? '')
-    && Number.isFinite(trialExpiresAt)
-    && Number.isFinite(graceExpiresAt)
-    && accessClock >= trialExpiresAt
-    && accessClock < graceExpiresAt
-  )
-const shouldMuteGracePeriodPage = isGracePeriod && !isGracePeriodClearPath(location.pathname)
-
-  useEffect(() => {
-    if (!currentUser?.graceExpiresAt) return
-    const timer = window.setInterval(() => setAccessClock(Date.now()), 60_000)
-    return () => window.clearInterval(timer)
-  }, [currentUser?.graceExpiresAt])
 
   useEffect(() => {
     const token = getAuthToken()
@@ -1267,13 +1222,7 @@ const shouldMuteGracePeriodPage = isGracePeriod && !isGracePeriodClearPath(locat
 </header>
       ) : null}
   {/* PAGE CONTENT */}
-      {shouldMuteGracePeriodPage ? (
-        <aside className="grace-period-security-notice" role="status">
-          Trial grace period active. Complete payment to restore the standard page display.
-          <Link to="/subscription/payment">Review subscription options</Link>
-        </aside>
-      ) : null}
-      <main className={`content${isLoginRoute ? ' content-login' : ''}${isLandingRoute ? ' content-landing' : ''}${shouldMuteGracePeriodPage ? ' content-grace-period' : ''}`}>
+      <main className={`content${isLoginRoute ? ' content-login' : ''}${isLandingRoute ? ' content-landing' : ''}`}>
         <Suspense fallback={<div className="card">Loading page...</div>}>
           <Routes>
             <Route
@@ -1789,16 +1738,6 @@ const shouldMuteGracePeriodPage = isGracePeriod && !isGracePeriodClearPath(locat
             <Route
               path="/register"
               element={<RegisterPage />}
-            />
-
-            <Route
-              path="/trial-expired"
-              element={<TrialExpiredReminderPage />}
-            />
-
-            <Route
-              path="/trial-expired/payment"
-              element={<SubscriptionPaymentPage />}
             />
 
             <Route

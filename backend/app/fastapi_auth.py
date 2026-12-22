@@ -7,7 +7,6 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from app.database import get_db
 from app.models.users import AuthSession, User
-from app.services.account_access_service import deactivate_if_access_expired
 import security.auth as token_auth
 
 
@@ -92,12 +91,10 @@ def require_authenticated_user(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Authentication session is invalid or revoked",
             )
-    if deactivate_if_access_expired(db_user):
-        db.commit()
     if not db_user.is_active:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Free trial and 24-hour payment grace period expired due to non-payment. Complete payment to reactivate access.",
+            detail="User account is disabled",
         )
 
     return user

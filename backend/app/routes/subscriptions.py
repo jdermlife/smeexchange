@@ -62,7 +62,6 @@ from app.schemas.subscription_schema import (
     StorePurchaseVerificationRequest,
 )
 from app.services.email_service import send_email
-from app.services.account_access_service import configure_new_account_access, renew_account_access_after_payment
 from app.services.paymongo import (
     PayMongoAPIError,
     PayMongoConfigurationError,
@@ -387,7 +386,6 @@ def _apply_successful_payment(
     owning_user = db.query(User).filter(User.id == target_subscription.user_id).first()
     if owning_user is not None:
         owning_user.subscription_id = target_subscription.id
-        renew_account_access_after_payment(owning_user, paid_at)
 
 
 def _subscription_checkout_amount(plan: SubscriptionPlan) -> Decimal:
@@ -672,15 +670,7 @@ def _resolve_trial_payment_user(db, account_identifier: str) -> User:
             .first()
         )
     if user is None:
-        raise HTTPException(status_code=404, detail="Expired account not found")
-
-    access_expired = (
-        user.account_access_expires_at is not None
-        and user.account_access_expires_at <= datetime.now(timezone.utc)
-    )
-    normalized_status = (user.account_status or "").upper()
-    if normalized_status != "SUSPENDED" and not access_expired and user.is_active:
-        raise HTTPException(status_code=409, detail="This account is not currently in expired-trial status")
+            raise HTTPException(status_code=404, detail="Account not found")
 
     return user
 
@@ -1597,7 +1587,6 @@ def create_free_subscription(
                 account = db.query(User).filter(User.id == target_user_id).first()
                 if account is not None:
                     account.subscription_id = existing_free.id
-                    configure_new_account_access(account)
                 db.commit()
                 db.refresh(existing_free)
             return _serialize_subscription(existing_free)
@@ -1633,7 +1622,6 @@ def create_free_subscription(
         account = db.query(User).filter(User.id == target_user_id).first()
         if account is not None:
             account.subscription_id = row.id
-            configure_new_account_access(account)
         db.commit()
         db.refresh(row)
         return _serialize_subscription(row)

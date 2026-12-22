@@ -211,7 +211,7 @@ def test_register_endpoint_assigns_normal_user_access(app_client, subscriber_typ
     assert "admin" not in response.json()["user"]["roles"]
     assert response.json()["access_token"]
     assert response.json()["refresh_token"]
-    assert response.json()["user"]["account_access_expires_at"] is not None
+    assert "account_access_expires_at" not in response.json()["user"]
     assert len(fake_db.rows_by_model[User]) == 1
     registered_user = fake_db.rows_by_model[User][0]
     assert registered_user.role == expected_role
@@ -455,37 +455,6 @@ def test_login_does_not_call_turnstile(app_client, monkeypatch):
     )
 
     assert response.status_code == 200
-
-
-def test_login_preserves_session_for_expired_unpaid_account(app_client):
-    client, auth_module, fake_db = app_client
-
-    user = User(
-        id=11,
-        username="expireduser",
-        email="expired@example.com",
-        password_hash=auth_module.hash_password("password123"),
-        role="subscriber_borrower",
-        is_active=True,
-        is_deleted=False,
-        account_status="ACTIVE",
-        mfa_enabled=False,
-        account_access_expires_at=datetime.now(timezone.utc) - timedelta(days=1),
-    )
-    fake_db.rows_by_model[User] = [user]
-
-    response = client.post(
-        "/api/auth/login",
-        json={"username": "expireduser", "password": "password123"},
-    )
-
-    assert response.status_code == 200
-    assert response.json()["access_token"]
-    assert response.json()["refresh_token"]
-    assert response.json()["user"]["is_active"] is False
-    assert user.is_active is False
-    assert user.account_status == "SUSPENDED"
-    assert len(fake_db.rows_by_model[AuthSession]) == 1
 
 
 def test_apple_callback_route_exchanges_code_and_redirects_to_android(app_client, monkeypatch):

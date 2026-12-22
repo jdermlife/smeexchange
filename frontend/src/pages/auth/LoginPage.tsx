@@ -103,15 +103,6 @@ function resolveSocialAuthErrorMessage(
   return getErrorMessage(error, fallback)
 }
 
-function isTrialExpiredMessage(message: string | undefined): boolean {
-  const normalized = (message || '').trim().toLowerCase()
-  if (!normalized) {
-    return false
-  }
-
-  return normalized.includes('expired due to non-payment')
-}
-
 function MailIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -209,12 +200,7 @@ export default function LoginPage() {
     setMessage('')
 
     try {
-      const result = await login({ username, password, rememberMe })
-      if (!result.user.isActive) {
-        const account = encodeURIComponent(username.trim())
-        navigate(account ? `/trial-expired?source=login&account=${account}` : '/trial-expired?source=login')
-        return
-      }
+      await login({ username, password, rememberMe })
       openFinancialHealthJourney()
     } catch (error) {
       const { status } = getBackendErrorPayload(error)
@@ -230,12 +216,6 @@ export default function LoginPage() {
       }
 
       const resolvedMessage = resolveSocialAuthErrorMessage(error, 'Unable to sign in right now.', false)
-      if (isTrialExpiredMessage(resolvedMessage)) {
-        const account = encodeURIComponent(username.trim())
-        navigate(account ? `/trial-expired?source=login&account=${account}` : '/trial-expired?source=login')
-        return
-      }
-
       setMessage(resolvedMessage)
     } finally {
       setIsSaving(false)
@@ -252,15 +232,11 @@ export default function LoginPage() {
     setIsSaving(true)
     setMessage('')
     try {
-      const result = await loginWithGoogle({
+      await loginWithGoogle({
         idToken,
         platform,
         rememberMe,
       })
-      if (!result.user.isActive) {
-        navigate('/trial-expired?source=google')
-        return
-      }
       openFinancialHealthJourney()
     } catch (error) {
       const { status, detail } = getBackendErrorPayload(error)
@@ -273,11 +249,6 @@ export default function LoginPage() {
         )
       ) {
         navigate('/register', { replace: true, state: { socialProvider: 'google' } })
-        return
-      }
-
-      if (isTrialExpiredMessage(detail)) {
-        navigate('/trial-expired?source=google')
         return
       }
 
@@ -319,14 +290,10 @@ export default function LoginPage() {
         redirectURI: appleRedirectUri,
       })
 
-      const result = await loginWithApple({
+      await loginWithApple({
         idToken: appleTokenResult.idToken,
         rememberMe,
       })
-      if (!result.user.isActive) {
-        navigate('/trial-expired?source=apple')
-        return
-      }
       openFinancialHealthJourney()
     } catch (error) {
       const { status, detail } = getBackendErrorPayload(error)
@@ -339,11 +306,6 @@ export default function LoginPage() {
         )
       ) {
         navigate('/register', { replace: true, state: { socialProvider: 'apple' } })
-        return
-      }
-
-      if (isTrialExpiredMessage(detail)) {
-        navigate('/trial-expired?source=apple')
         return
       }
 

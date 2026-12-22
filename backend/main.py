@@ -76,7 +76,6 @@ from app.services.profile_history_audit import (
     profile_history_request_audit_metadata,
     profile_history_response_audit_metadata,
 )
-from app.services.account_access_service import queue_due_trial_reminders
 from app.services.bill_reminder_service import queue_due_bill_reminders
 from app.services.notification_service import dispatch_queued_notifications
 from app.services.security_bootstrap import seed_roles_and_permissions
@@ -113,7 +112,6 @@ async def _notification_dispatcher_loop() -> None:
     while True:
         db = SessionLocal()
         try:
-            queue_due_trial_reminders(db)
             queue_due_bill_reminders(db)
             dispatch_queued_notifications(db, limit=notification_dispatch_batch_size)
         except Exception as exc:
