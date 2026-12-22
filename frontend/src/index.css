@@ -21099,3 +21099,74 @@ html.native-mobile-app body {
 .native-mobile-app .credit-health-certificate-detail-card {
   grid-column: auto !important;
 }
+
+/* Bluer uses a clean white canvas across pages and assessment surfaces. */
+:root[data-theme='philippine-flag'] body,
+:root[data-theme='philippine-flag'] #root,
+:root[data-theme='philippine-flag'] .app-shell,
+:root[data-theme='philippine-flag'] .content,
+:root[data-theme='philippine-flag'] .psychometric-page {
+  background: #ffffff !important;
+}
+
+:root[data-theme='philippine-flag'] .login-art-page,
+:root[data-theme='philippine-flag'] .login-art-card,
+:root[data-theme='philippine-flag'] .login-life-questions,
+:root[data-theme='philippine-flag'] .login-life-questions article,
+:root[data-theme='philippine-flag'] .register-psychometric,
+:root[data-theme='philippine-flag'] .register-psychometric-header,
+:root[data-theme='philippine-flag'] .register-psychometric > .auth-panel {
+  background: #ffffff !important;
+}
+
+:root[data-theme='philippine-flag'] .login-art-page::before,
+:root[data-theme='philippine-flag'] .login-art-page::after,
+:root[data-theme='philippine-flag'] .register-psychometric-header::after {
+  background: none !important;
+}
+
+:root[data-theme='philippine-flag'] .register-psychometric-header,
+:root[data-theme='philippine-flag'] .register-psychometric .register-journey-title,
+:root[data-theme='philippine-flag'] .register-psychometric-header .intro {
+  color: #000000;
+}
+
+:root[data-theme='philippine-flag'] .register-psychometric-kicker {
+  color: #123a72;
+}
+
+:root[data-theme='philippine-flag'] .register-psychometric-scale span {
+  background: #123a72;
+}
+
+:root[data-theme='philippine-flag'] :is(
+  .psychometric-hero,
+  .psychometric-hero-metric,
+  .psychometric-summary-card,
+  .psychometric-summary-card-highlight,
+  .psychometric-panel,
+  .psychometric-section-card,
+  .psychometric-formula-card,
+  .psychometric-formula-card-accent,
+  .psychometric-question-card,
+  .approval-psychometric-section,
+  .release-psychometric-section,
+  .lending-psychometric-toolbar-panel,
+  .lending-psychometric-step-panel
+) {
+  background: #ffffff !important;
+}
+
+:root[data-theme='philippine-flag'] .psychometric-hero,
+:root[data-theme='philippine-flag'] .psychometric-hero-copy h1,
+:root[data-theme='philippine-flag'] .psychometric-hero-copy p,
+:root[data-theme='philippine-flag'] .psychometric-hero-metric,
+:root[data-theme='philippine-flag'] .psychometric-hero-metric span,
+:root[data-theme='philippine-flag'] .psychometric-hero-metric small,
+:root[data-theme='philippine-flag'] .psychometric-hero-metric strong {
+  color: #000000;
+}
+
+:root[data-theme='philippine-flag'] .psychometric-eyebrow {
+  color: #123a72;
+}
