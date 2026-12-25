@@ -6,9 +6,9 @@
 
 :root {
   /* Brand palette */
-  --primary-gold: #2563eb;
+  --primary-gold: #08132c;
   --secondary-gold: #16a34a;
-  --dark-gold: #1e40af;
+  --dark-gold: #091332;
   --light-gold: #eff6ff;
 
   /* General application */
@@ -20,16 +20,16 @@
 
   /* Main navigation */
   --app-menu-panel-bg: #12315b;
-  --app-auth-dropdown-bg: #1d4ed8;
+  --app-auth-dropdown-bg: #050c20;
 
   /* Menu groups */
-  --app-menu-group-fleet-bg: #1e40af;
+  --app-menu-group-fleet-bg: #0b1536;
   --app-menu-group-fleet-text: #ffffff;
 
   --app-menu-group-ai-bg: #065f46;
   --app-menu-group-ai-text: #d1fae5;
 
-  --app-menu-group-admin-bg: #1e3a8a;
+  --app-menu-group-admin-bg: #0b1531;
   --app-menu-group-admin-text: #dbeafe;
 
   --app-menu-group-governance-bg: #d1fae5;
@@ -39,14 +39,14 @@
   --app-menu-group-account-text: #1e293b;
   --app-menu-group-account-bg-strong:
     linear-gradient(135deg, #eff6ff, #dcfce7);
-  --app-menu-group-account-text-strong: #12315b;
+  --app-menu-group-account-text-strong: #06101f;
 
   /* Menu links */
   --app-menu-link-bg: rgba(255, 255, 255, 0.08);
   --app-menu-link-text: #ffffff;
 
   --app-menu-link-account-bg: #eaf2ff;
-  --app-menu-link-account-text: #1e3a8a;
+  --app-menu-link-account-text: #091129;
   --app-menu-link-account-hover-bg: #dbeafe;
 
   --app-menu-link-ai-bg:
@@ -65,7 +65,7 @@
   --app-theme-button-text: #ffffff;
   --app-theme-button-border: rgba(255, 255, 255, 0.18);
   --app-theme-button-active-bg: #ffffff;
-  --app-theme-button-active-text: #1e40af;
+  --app-theme-button-active-text: #09122d;
 
   /* Loan workflow — Step 8 */
   --loan-step8-shell-bg: #ffffff;
