@@ -460,6 +460,126 @@
   margin-top: 3px;
 }
 
+.sme-profile-financial-statement,
+.sme-profile-financial-sections {
+  display: grid;
+  gap: 16px;
+}
+
+.sme-profile-financial-note {
+  padding: 14px 16px;
+  margin: 0;
+  border-left: 4px solid #0f766e;
+  border-radius: 8px;
+  background: #f0fdfa;
+  color: #115e59;
+  line-height: 1.5;
+}
+
+.sme-profile-financial-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sme-profile-financial-summary article {
+  display: grid;
+  gap: 5px;
+  padding: 15px;
+  border: 1px solid #d8e1dc;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.sme-profile-financial-summary span {
+  color: #66756d;
+  font-size: .72rem;
+  font-weight: 800;
+}
+
+.sme-profile-financial-summary strong {
+  color: #172554;
+  font-size: 1.05rem;
+}
+
+.sme-profile-financial-sections details {
+  overflow: hidden;
+  border: 1px solid #d8e1dc;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .82);
+}
+
+.sme-profile-financial-sections summary {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) repeat(2, minmax(150px, auto));
+  gap: 12px;
+  align-items: center;
+  padding: 14px 16px;
+  background: #153f37;
+  color: #fff;
+  cursor: pointer;
+  font-size: .8rem;
+  font-weight: 800;
+}
+
+.sme-profile-financial-table {
+  display: grid;
+}
+
+.sme-profile-financial-table-header,
+.sme-profile-financial-row {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) repeat(2, minmax(150px, .55fr));
+  gap: 12px;
+  align-items: center;
+}
+
+.sme-profile-financial-table-header {
+  padding: 10px 16px;
+  background: #e8f1ed;
+  color: #34473f;
+  font-size: .72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.sme-profile-financial-table section h3 {
+  padding: 9px 16px;
+  margin: 0;
+  border-top: 1px solid #d8e1dc;
+  border-bottom: 1px solid #e5ebe7;
+  background: #f7faf8;
+  color: #52635b;
+  font-size: .76rem;
+}
+
+.sme-profile-financial-row {
+  padding: 9px 16px;
+  border-bottom: 1px solid #edf1ee;
+}
+
+.sme-profile-financial-row label {
+  color: #34473f;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.sme-profile-financial-row input {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid #aebdb5;
+  border-radius: 7px;
+  background: #fbfdfb;
+  color: #18231f;
+  text-align: right;
+}
+
+.sme-profile-financial-row input:focus {
+  border-color: #0f766e;
+  outline: 3px solid rgba(15, 118, 110, .14);
+}
+
 .sme-profile-document-list {
   display: grid;
   border: 1px solid #d8e1dc;
@@ -576,7 +696,8 @@
 
   .sme-profile-summary,
   .sme-profile-step-nav,
-  .sme-profile-field-grid {
+  .sme-profile-field-grid,
+  .sme-profile-financial-summary {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -611,6 +732,22 @@
   .sme-profile-section-action {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .sme-profile-financial-sections summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sme-profile-financial-table-header {
+    display: none;
+  }
+
+  .sme-profile-financial-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sme-profile-financial-row input {
+    text-align: left;
   }
 }
 
