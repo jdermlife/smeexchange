@@ -478,7 +478,7 @@
 
 .sme-profile-financial-summary {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -511,7 +511,7 @@
 
 .sme-profile-financial-sections summary {
   display: grid;
-  grid-template-columns: minmax(180px, 1fr) repeat(2, minmax(150px, auto));
+  grid-template-columns: minmax(180px, 1fr) repeat(3, minmax(135px, auto));
   gap: 12px;
   align-items: center;
   padding: 14px 16px;
@@ -529,7 +529,7 @@
 .sme-profile-financial-table-header,
 .sme-profile-financial-row {
   display: grid;
-  grid-template-columns: minmax(200px, 1fr) repeat(2, minmax(150px, .55fr));
+  grid-template-columns: minmax(200px, 1fr) repeat(3, minmax(135px, .55fr));
   gap: 12px;
   align-items: center;
 }
@@ -749,6 +749,12 @@
   .sme-profile-financial-row input {
     text-align: left;
   }
+}
+
+.sme-profile-page,
+.sme-profile-page * {
+  background: #fff !important;
+  color: #000 !important;
 }
 
 @media print {
