@@ -21170,3 +21170,24 @@ html.native-mobile-app body {
 :root[data-theme='philippine-flag'] .psychometric-eyebrow {
   color: #123a72;
 }
+
+/* Global white canvas and black typography across every application page. */
+html,
+body,
+#root,
+body *,
+body *::before,
+body *::after {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #000000 !important;
+}
+
+body svg text {
+  fill: #000000 !important;
+}
+
+body ::placeholder {
+  color: #000000 !important;
+  opacity: .65;
+}
